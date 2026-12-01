@@ -112,8 +112,8 @@
        ========================================================================== */
     :root {
       --block-blush: #F3D9DE;
-      --block-oatmeal: #F2EBE3;
-      --block-cream: #FAF6F2;
+      --block-oatmeal: #EFE5D8;
+      --block-cream: #F7F1E8;
       --block-sage: #B7CEBF;
       --block-sage-soft: #DCE7DF;
       --block-lavender: #C7C6E0;
@@ -122,16 +122,17 @@
       --block-peach-soft: #F9DFD4;
       --block-olive: #CED38C;
       --block-sky: #B6CFE6;
+      --block-sky-section: #DCE9F2;
       --block-slate: #598099;
       --block-navy: #313857;
       --block-mauve: #BB7B85;
 
-      --bg-page: #FAF6F2;
+      --bg-page: #F7F1E8;
       --text-primary: #313857;
       --text-secondary: #4E5673;
       --text-muted: #767E99;
-      --surface-light: rgba(255, 255, 255, 0.72);
-      --surface-pure: #FFFFFF;
+      --surface-light: rgba(247, 241, 232, 0.85);
+      --surface-pure: #FBF6EF;
 
       --radius-lg: 28px;
       --radius-md: 18px;
@@ -141,27 +142,28 @@
     }
 
     [data-theme="dark"] {
-      --block-blush: #3A2A35;
-      --block-oatmeal: #222534;
-      --block-cream: #181A24;
+      --block-blush: #21263B;
+      --block-oatmeal: #1C2030;
+      --block-cream: #161926;
       --block-sage: #8FB89D;
-      --block-sage-soft: #263532;
-      --block-lavender: #30344E;
-      --block-lavender-soft: #282B40;
+      --block-sage-soft: #243331;
+      --block-lavender: #2C314B;
+      --block-lavender-soft: #25293E;
       --block-peach: #F0B69E;
-      --block-peach-soft: #3B2B2C;
+      --block-peach-soft: #36282B;
       --block-olive: #C9CE8A;
       --block-sky: #8EB4D6;
+      --block-sky-section: #1E2838;
       --block-slate: #6C98B5;
-      --block-navy: #FAF6F2;
+      --block-navy: #F7F1E8;
       --block-mauve: #E09AA5;
 
-      --bg-page: #181A24;
-      --text-primary: #FAF6F2;
+      --bg-page: #161926;
+      --text-primary: #F7F1E8;
       --text-secondary: #D4D8E8;
       --text-muted: #9DA3BD;
-      --surface-light: rgba(34, 37, 52, 0.82);
-      --surface-pure: #222534;
+      --surface-light: rgba(28, 32, 48, 0.86);
+      --surface-pure: #21263B;
     }
 
     [data-theme="dark"] .color-ribbon-bar,
@@ -181,11 +183,11 @@
     }
 
     [data-theme="dark"] .roles-block .role-pill-card {
-      background-color: rgba(255, 255, 255, 0.88);
+      background-color: rgba(247, 241, 232, 0.92);
     }
 
     [data-theme="dark"] .roles-block .role-pill-card:hover {
-      background-color: #FFFFFF;
+      background-color: #FBF6EF;
     }
 
     [data-theme="dark"] .roles-block .role-name {
@@ -203,11 +205,11 @@
 
     [data-theme="dark"] .footer .footer-badge {
       background-color: #1E2235;
-      color: #FAF6F2;
+      color: #F7F1E8;
     }
 
     [data-theme="dark"] .toolbox-section .section-eyebrow {
-      background-color: #FAF6F2;
+      background-color: #F7F1E8;
       color: #1E2235;
     }
 
@@ -267,37 +269,91 @@
       }
     }
 
-    /* 參考圖風格：細緻方格底紋與手繪感裝飾 */
+    /* 筆記本方格紙底紋 */
     .grid-paper-bg {
       background-image:
-        linear-gradient(to right, rgba(49, 56, 87, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(49, 56, 87, 0.045) 1px, transparent 1px);
+        linear-gradient(to right, rgba(49, 56, 87, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(49, 56, 87, 0.055) 1px, transparent 1px);
       background-size: 24px 24px;
     }
 
     [data-theme="dark"] .grid-paper-bg {
       background-image:
-        linear-gradient(to right, rgba(250, 246, 242, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(250, 246, 242, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(247, 241, 232, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(247, 241, 232, 0.045) 1px, transparent 1px);
       background-size: 24px 24px;
     }
 
     .hand-underline {
       position: relative;
       display: inline-block;
+      z-index: 1;
     }
 
     .hand-underline::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
+      left: -2px;
+      right: -2px;
       bottom: 2px;
-      height: 8px;
+      height: 10px;
       border-radius: 999px;
       background-color: var(--block-olive);
-      opacity: 0.65;
+      opacity: 0.85;
       z-index: -1;
+    }
+
+    /* 高對比螢光筆畫重點樣式（與卡片底色明顯跳色區分） */
+    .hl-olive {
+      background: linear-gradient(180deg, transparent 32%, #D7DF71 32% 92%, transparent 92%);
+      padding: 0 0.25em;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #232842;
+    }
+
+    .hl-peach {
+      background: linear-gradient(180deg, transparent 32%, #F6B299 32% 92%, transparent 92%);
+      padding: 0 0.25em;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #232842;
+    }
+
+    .hl-sky {
+      background: linear-gradient(180deg, transparent 32%, #9CC7E8 32% 92%, transparent 92%);
+      padding: 0 0.25em;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #232842;
+    }
+
+    .hl-lavender {
+      background: linear-gradient(180deg, transparent 32%, #BDBAE3 32% 92%, transparent 92%);
+      padding: 0 0.25em;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #232842;
+    }
+
+    [data-theme="dark"] .hl-olive {
+      background: linear-gradient(180deg, transparent 35%, rgba(201, 206, 138, 0.42) 35% 92%, transparent 92%);
+      color: #FAF6F2;
+    }
+
+    [data-theme="dark"] .hl-peach {
+      background: linear-gradient(180deg, transparent 35%, rgba(240, 182, 158, 0.42) 35% 92%, transparent 92%);
+      color: #FAF6F2;
+    }
+
+    [data-theme="dark"] .hl-sky {
+      background: linear-gradient(180deg, transparent 35%, rgba(142, 180, 214, 0.42) 35% 92%, transparent 92%);
+      color: #FAF6F2;
+    }
+
+    [data-theme="dark"] .hl-lavender {
+      background: linear-gradient(180deg, transparent 35%, rgba(167, 165, 212, 0.45) 35% 92%, transparent 92%);
+      color: #FAF6F2;
     }
 
     /* 視覺圖解 Icon 容器 */
@@ -309,8 +365,8 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background-color: var(--block-sage-soft);
-      color: var(--text-primary);
+      background-color: var(--block-sage);
+      color: #1E2235;
     }
 
     /* ==========================================================================
@@ -433,14 +489,13 @@
     }
 
     .bgm-btn {
+      width: 36px;
       height: 36px;
-      padding: 0 0.85rem;
+      padding: 0;
       border-radius: var(--radius-full);
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8rem;
-      font-weight: 700;
+      justify-content: center;
       color: var(--text-primary);
       background-color: var(--block-oatmeal);
       transition: var(--transition);
@@ -452,39 +507,6 @@
 
     .bgm-btn.playing {
       background-color: var(--block-sage);
-    }
-
-    .bgm-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-      width: 12px;
-    }
-
-    .bgm-bars span {
-      display: block;
-      width: 2.5px;
-      height: 4px;
-      background-color: var(--text-primary);
-      border-radius: 2px;
-    }
-
-    .bgm-btn.playing .bgm-bars span:nth-child(1) {
-      animation: eqBar 0.7s ease-in-out infinite alternate;
-    }
-
-    .bgm-btn.playing .bgm-bars span:nth-child(2) {
-      animation: eqBar 0.5s ease-in-out 0.2s infinite alternate;
-    }
-
-    .bgm-btn.playing .bgm-bars span:nth-child(3) {
-      animation: eqBar 0.8s ease-in-out 0.1s infinite alternate;
-    }
-
-    @keyframes eqBar {
-      0% { height: 3px; }
-      100% { height: 12px; }
     }
 
     .icon-btn {
@@ -553,7 +575,7 @@
     .mobile-nav-link:nth-child(5) { background-color: var(--block-peach-soft); }
 
     /* ==========================================================================
-       Hero 首屏區：簡潔俐落幾何拱門相框 + 參考圖裝飾色塊與線條
+       Hero 首屏區（第 1 區：霧玫瑰粉 / 深暮藍漸層）
        ========================================================================== */
     .hero {
       padding-top: calc(var(--nav-height) + 3.25rem);
@@ -570,28 +592,8 @@
       }
     }
 
-    /* 參考圖風格裝飾性幾何色塊與線條 */
-    .deco-double-semi {
-      position: absolute;
-      right: 5%;
-      top: 96px;
-      display: flex;
-      gap: 4px;
-      opacity: 0.75;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .deco-double-semi span {
-      width: 34px;
-      height: 68px;
-      background-color: var(--block-olive);
-      border-radius: 68px 0 0 68px;
-    }
-
-    .deco-double-semi span:last-child {
-      border-radius: 0 68px 68px 0;
-      background-color: var(--block-sky);
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #21263B 0%, #2A304A 55%, #222B3B 100%);
     }
 
     .deco-squiggle {
@@ -638,7 +640,6 @@
       align-items: center;
     }
 
-    /* 俐落單一拱門色塊相框（取代複雜四瓣花形堆疊） */
     .arch-frame-wrapper {
       position: relative;
       width: 264px;
@@ -839,38 +840,6 @@
       align-items: center;
     }
 
-    .hero-social-inline {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-
-    .hero-social-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.8rem 1.2rem;
-      border-radius: var(--radius-full);
-      background-color: var(--block-lavender-soft);
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 0.86rem;
-      transition: var(--transition);
-    }
-
-    .hero-social-pill.ig-pill {
-      background-color: var(--block-oatmeal);
-    }
-
-    .hero-social-pill:hover {
-      background-color: var(--block-olive);
-      transform: translateY(-2px);
-    }
-
-    [data-theme="dark"] .hero-social-pill:hover {
-      color: #1E2235;
-    }
-
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -914,17 +883,15 @@
       transform: translateY(-2px);
     }
 
-    /* ==========================================================================
-       滿版色塊橫幅分隔條
-       ========================================================================== */
+    /* 滿版色塊橫幅分隔條 */
     .color-ribbon-bar {
       background-color: var(--block-olive);
-      color: var(--text-primary);
+      color: #1E2235;
       padding: 0.85rem 1rem;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
@@ -932,28 +899,14 @@
       background-color: var(--block-sky);
     }
 
-    /* ==========================================================================
-       區塊一：關於我
-       ========================================================================== */
-    .about-section {
-      background-color: var(--block-oatmeal);
-      padding: 4.75rem 0;
-      position: relative;
-    }
-
-    @media (min-width: 768px) {
-      .about-section {
-        padding: 6rem 0;
-      }
-    }
-
+    /* 通用區塊標題排版 */
     .section-header {
       margin-bottom: 2.5rem;
     }
 
     @media (min-width: 768px) {
       .section-header {
-        margin-bottom: 3.25rem;
+        margin-bottom: 3rem;
       }
     }
 
@@ -962,7 +915,7 @@
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.14em;
-      color: var(--text-primary);
+      color: #1E2235;
       background-color: var(--block-peach);
       padding: 0.3rem 0.9rem;
       border-radius: var(--radius-full);
@@ -973,20 +926,32 @@
       display: flex;
       align-items: center;
       gap: 0.85rem;
-      flex-wrap: wrap;
     }
 
     .section-title {
-      font-size: 1.62rem;
+      font-size: 1.65rem;
       font-weight: 900;
       color: var(--text-primary);
-      line-height: 1.4;
-      letter-spacing: 0.03em;
+      line-height: 1.38;
     }
 
     @media (min-width: 768px) {
       .section-title {
-        font-size: 2.05rem;
+        font-size: 2.08rem;
+      }
+    }
+
+    /* ==========================================================================
+       區塊一（第 2 區）：關於我（筆記方格紋奶油燕麥底 × 雙色塊拼貼）
+       ========================================================================== */
+    .about-section {
+      background-color: var(--block-oatmeal);
+      padding: 4.75rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .about-section {
+        padding: 6rem 0;
       }
     }
 
@@ -998,21 +963,19 @@
 
     @media (min-width: 860px) {
       .about-layout {
-        grid-template-columns: 1.3fr 0.7fr;
+        grid-template-columns: 1.32fr 0.68fr;
         gap: 2rem;
         align-items: stretch;
       }
     }
 
     .story-block {
-      background-color: var(--block-cream);
+      background-color: var(--surface-pure);
       border-radius: var(--radius-lg);
       padding: 2.1rem 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
     }
 
     @media (min-width: 768px) {
@@ -1026,32 +989,32 @@
       line-height: 1.92;
       letter-spacing: 0.04em;
       color: var(--text-secondary);
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.45rem;
     }
 
     .story-paragraph strong {
       color: var(--text-primary);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .learning-callout {
-      margin-top: 1.25rem;
-      padding: 1.35rem 1.5rem;
+      margin-top: 1.1rem;
+      padding: 1.35rem 1.45rem;
       background-color: var(--block-sage-soft);
       border-radius: var(--radius-md);
       color: var(--text-primary);
       font-size: 0.95rem;
-      line-height: 1.85;
+      line-height: 1.82;
       display: flex;
       align-items: flex-start;
-      gap: 0.85rem;
+      gap: 0.95rem;
     }
 
     .roles-block {
       background-color: var(--block-sage);
       border-radius: var(--radius-lg);
-      padding: 2rem 1.65rem;
-      color: var(--text-primary);
+      padding: 2.1rem 1.65rem;
+      color: #1E2235;
     }
 
     .roles-title {
@@ -1060,7 +1023,7 @@
       margin-bottom: 1.35rem;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .role-stack {
@@ -1070,25 +1033,25 @@
     }
 
     .role-pill-card {
-      background-color: var(--surface-light);
+      background-color: rgba(251, 246, 239, 0.85);
       border-radius: var(--radius-md);
-      padding: 0.95rem 1.1rem;
+      padding: 0.95rem 1.05rem;
       transition: var(--transition);
       display: flex;
       align-items: flex-start;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
 
     .role-pill-card:hover {
-      background-color: var(--surface-pure);
+      background-color: #FBF6EF;
       transform: translateX(4px);
     }
 
     .role-icon-mini {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
-      background-color: var(--block-cream);
+      background-color: var(--block-blush);
       color: #1E2235;
       display: inline-flex;
       align-items: center;
@@ -1097,25 +1060,29 @@
       margin-top: 2px;
     }
 
+    .role-pill-card:nth-child(2) .role-icon-mini { background-color: var(--block-sky); }
+    .role-pill-card:nth-child(3) .role-icon-mini { background-color: var(--block-peach); }
+    .role-pill-card:nth-child(4) .role-icon-mini { background-color: var(--block-lavender); }
+
     .role-name {
       font-weight: 800;
       font-size: 0.95rem;
-      color: var(--text-primary);
-      line-height: 1.45;
+      color: #1E2235;
     }
 
     .role-desc {
       font-size: 0.84rem;
-      color: var(--text-secondary);
+      color: #4E5673;
       margin-top: 0.25rem;
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     /* ==========================================================================
-       區塊二：三個核心技能
+       區塊二（第 3 區）：三個核心技能
+       背景改用蘇打雲朵藍底 (#DCE9F2)，與上下區色彩分界鮮明；橫式雙欄寬幅卡片排版
        ========================================================================== */
     .skills-section {
-      background-color: var(--block-cream);
+      background-color: var(--block-sky-section);
       padding: 4.75rem 0;
     }
 
@@ -1142,7 +1109,7 @@
       flex: 0 0 auto;
       padding: 0.65rem 1.35rem;
       border-radius: var(--radius-full);
-      background-color: var(--block-oatmeal);
+      background-color: var(--surface-pure);
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-secondary);
@@ -1165,42 +1132,61 @@
     }
 
     .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 1.5rem;
     }
 
-    @media (min-width: 900px) {
-      .skills-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.75rem;
-      }
-    }
-
     .skills-grid.single-focus {
-      grid-template-columns: 1fr;
-      max-width: 760px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
     .skill-card {
       background-color: var(--block-sage-soft);
       border-radius: var(--radius-lg);
-      padding: 2.1rem 1.8rem;
-      display: flex;
-      flex-direction: column;
+      padding: 2rem 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
       transition: var(--transition);
     }
 
+    @media (min-width: 820px) {
+      .skill-card {
+        grid-template-columns: 265px 1fr;
+        gap: 2.25rem;
+        padding: 2.35rem 2.45rem;
+      }
+    }
+
     .skill-card:nth-child(2) { background-color: var(--block-blush); }
-    .skill-card:nth-child(3) { background-color: var(--block-lavender-soft); }
+    .skill-card:nth-child(3) { background-color: var(--block-oatmeal); }
 
     .skill-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-3px);
     }
 
     .skill-card.hidden {
       display: none;
+    }
+
+    .skill-head-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .skill-num-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
     }
 
     .skill-badge-circle {
@@ -1212,62 +1198,65 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1.3rem;
+      margin-bottom: 0.35rem;
     }
 
     .skill-card:nth-child(2) .skill-badge-circle { background-color: var(--block-peach); }
     .skill-card:nth-child(3) .skill-badge-circle { background-color: var(--block-lavender); }
 
     .skill-title {
-      font-size: 1.35rem;
+      font-size: 1.42rem;
       font-weight: 900;
       color: var(--text-primary);
-      margin-bottom: 0.55rem;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .skill-lead {
       font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 1.1rem;
       line-height: 1.65;
       opacity: 0.9;
     }
 
+    .skill-detail-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
     .skill-body {
-      font-size: 0.94rem;
-      line-height: 1.88;
+      font-size: 0.95rem;
+      line-height: 1.9;
       letter-spacing: 0.035em;
       color: var(--text-secondary);
       display: flex;
       flex-direction: column;
       gap: 0.95rem;
-      flex-grow: 1;
     }
 
     .skill-highlight-block {
-      margin-top: 1.4rem;
-      padding: 1.15rem 1.2rem;
+      margin-top: 0.2rem;
+      padding: 1.15rem 1.25rem;
       background-color: var(--surface-light);
       border-radius: var(--radius-md);
-      font-size: 0.88rem;
-      line-height: 1.75;
+      font-size: 0.89rem;
+      line-height: 1.78;
       color: var(--text-secondary);
       display: flex;
       align-items: flex-start;
-      gap: 0.7rem;
+      gap: 0.75rem;
     }
 
     .skill-highlight-block strong {
       display: block;
       color: var(--text-primary);
       margin-bottom: 0.25rem;
-      font-size: 0.9rem;
+      font-size: 0.91rem;
     }
 
     /* ==========================================================================
-       區塊三：百寶袋裡的工具小物們
+       區塊三（第 4 區）：百寶袋裡的工具小物們（薰衣草灰紫底 × 三欄直式卡片）
        ========================================================================== */
     .toolbox-section {
       background-color: var(--block-lavender);
@@ -1298,7 +1287,7 @@
     }
 
     .tool-category-card {
-      background-color: var(--block-cream);
+      background-color: var(--surface-pure);
       border-radius: var(--radius-lg);
       padding: 2.1rem 1.8rem;
       display: flex;
@@ -1380,7 +1369,7 @@
     }
 
     /* ==========================================================================
-       區塊四：AEO / GEO 結構化問答與實體摘要
+       區塊四（第 5 區）：AEO / GEO 結構化問答與實體摘要（方格紙奶油燕麥底）
        ========================================================================== */
     .aeo-faq-section {
       background-color: var(--block-oatmeal);
@@ -1394,7 +1383,7 @@
     }
 
     .geo-entity-box {
-      background-color: var(--block-cream);
+      background-color: var(--surface-pure);
       border-radius: var(--radius-lg);
       padding: 1.8rem 1.8rem;
       margin-bottom: 2rem;
@@ -1424,7 +1413,7 @@
     }
 
     .faq-item {
-      background-color: var(--block-cream);
+      background-color: var(--surface-pure);
       border-radius: var(--radius-md);
       padding: 1.35rem 1.55rem;
       transition: var(--transition);
@@ -1477,7 +1466,7 @@
     }
 
     /* ==========================================================================
-       區塊五：與我聯繫線上表單
+       區塊五（第 6 區）：與我聯繫線上表單（柔粉暖米底 × 鼠尾草綠表單卡）
        ========================================================================== */
     .contact-section {
       background-color: var(--block-cream);
@@ -1580,7 +1569,7 @@
       margin-top: 1.25rem;
       padding: 1.05rem 1.25rem;
       border-radius: var(--radius-md);
-      background-color: var(--block-cream);
+      background-color: var(--surface-pure);
       color: var(--text-primary);
       font-size: 0.92rem;
       font-weight: 600;
@@ -1593,7 +1582,7 @@
     }
 
     /* ==========================================================================
-       頁尾：蜜桃粉橘色塊區（精簡為純圖像社群 Icon）
+       頁尾：蜜桃粉橘色塊區（僅保留 IG 與 LinkedIn 純圖像 Icon）
        ========================================================================== */
     .footer {
       background-color: var(--block-peach);
@@ -1652,7 +1641,7 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background-color: var(--block-cream);
+      background-color: var(--surface-pure);
       color: #1E2235;
       display: inline-flex;
       align-items: center;
@@ -1667,7 +1656,7 @@
     }
 
     [data-theme="dark"] .social-icon-circle {
-      background-color: rgba(255, 255, 255, 0.9);
+      background-color: rgba(247, 241, 232, 0.92);
       color: #1E2235;
     }
 
@@ -1684,7 +1673,7 @@
     }
 
     /* ==========================================================================
-       浮動式章節目錄與回到頂部按鈕
+       浮動式章節目錄與回到頂部按鈕（確保全時段清晰可見）
        ========================================================================== */
     .floating-dock {
       position: fixed;
@@ -1694,18 +1683,18 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 0.65rem;
-      z-index: 950;
+      z-index: 1200;
     }
 
     .toc-popover {
-      background-color: var(--block-cream);
+      background-color: var(--surface-pure);
       border-radius: var(--radius-md);
       padding: 0.75rem;
       min-width: 176px;
       display: none;
       flex-direction: column;
       gap: 0.25rem;
-      box-shadow: 0 12px 28px rgba(49, 56, 87, 0.14);
+      box-shadow: 0 12px 28px rgba(49, 56, 87, 0.18);
     }
 
     .toc-popover.open {
@@ -1739,18 +1728,18 @@
     }
 
     .toc-toggle-btn {
-      height: 42px;
-      padding: 0 1rem;
+      height: 44px;
+      padding: 0 1.05rem;
       border-radius: var(--radius-full);
       background-color: var(--block-lavender);
-      color: var(--text-primary);
-      font-size: 0.84rem;
+      color: #1E2235;
+      font-size: 0.85rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       transition: var(--transition);
-      box-shadow: 0 8px 20px rgba(49, 56, 87, 0.12);
+      box-shadow: 0 8px 20px rgba(49, 56, 87, 0.15);
     }
 
     .toc-toggle-btn:hover {
@@ -1763,21 +1752,12 @@
       height: 44px;
       border-radius: 50%;
       background-color: var(--block-sage);
-      color: var(--text-primary);
+      color: #1E2235;
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
       transition: var(--transition);
-      box-shadow: 0 8px 20px rgba(49, 56, 87, 0.12);
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
+      box-shadow: 0 8px 20px rgba(49, 56, 87, 0.15);
     }
 
     .back-to-top:hover {
@@ -1807,12 +1787,6 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
-
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
   </style>
 </head>
 <body>
@@ -1838,7 +1812,7 @@
       <nav class="nav-links" aria-label="主要導覽">
         <a href="#about" class="nav-link">關於我</a>
         <a href="#skills" class="nav-link">核心技能</a>
-        <a href="#toolbox" class="nav-link">工具百寶袋</a>
+        <a href="#toolbox" class="nav-link">使用工具</a>
         <a href="#faq" class="nav-link">常見問答</a>
       </nav>
 
@@ -1848,12 +1822,17 @@
         </a>
 
         <button type="button" class="bgm-btn" id="bgmToggle" aria-label="開啟或關閉背景音樂" aria-pressed="false" title="切換背景音樂">
-          <span class="bgm-bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-          <span id="bgmLabel">BGM 關</span>
+          <svg id="bgmIconOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+            <line x1="2" y1="2" x2="22" y2="22"></line>
+          </svg>
+          <svg id="bgmIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
         </button>
 
         <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深淺色模式" title="切換深淺色模式">
@@ -1899,7 +1878,7 @@
       <span>→</span>
     </a>
     <a href="#toolbox" class="mobile-nav-link">
-      <span>🛠️ 百寶袋裡的工具小物們</span>
+      <span>🛠️ 使用工具</span>
       <span>→</span>
     </a>
     <a href="#faq" class="mobile-nav-link">
@@ -1913,15 +1892,10 @@
   </nav>
 
   <!-- ========================================================================
-       Hero 視覺首屏區
+       Hero 視覺首屏區（第 1 區）
        ======================================================================== -->
   <main id="top">
     <section class="hero">
-      <div class="deco-double-semi" aria-hidden="true">
-        <span></span>
-        <span></span>
-      </div>
-
       <svg class="deco-squiggle" viewBox="0 0 120 30" fill="none" aria-hidden="true">
         <path d="M4 16 C 14 4, 24 28, 34 16 C 44 4, 54 28, 64 16 C 74 4, 84 28, 94 16 C 104 4, 110 22, 116 14" stroke="#BB7B85" stroke-width="4.5" stroke-linecap="round"/>
       </svg>
@@ -1931,7 +1905,7 @@
       </svg>
 
       <div class="container hero-grid">
-        <div class="hero-visual-col reveal">
+        <div class="hero-visual-col">
           <div class="arch-frame-wrapper">
             <div class="arch-backdrop" aria-hidden="true"></div>
             <div class="arch-photo-box">
@@ -1961,7 +1935,7 @@
           </div>
         </div>
 
-        <div class="reveal">
+        <div>
           <div class="hero-eyebrow-pill">
             <span>🌿</span>
             <span>產品 / 遊戲與互動企劃</span>
@@ -1981,42 +1955,12 @@
           </div>
 
           <p class="hero-subtitle">
-            產品與媒體設計系畢業，累積 5～6 年跨領域經驗。習慣站在不同角色之間搭起橋樑，兼顧美感細節、團隊協作節奏與使用者的真實感受。
+            產品與媒體設計系畢業，累積 <span class="hl-olive">5～6 年跨領域經驗</span>。習慣站在不同角色之間搭起橋樑，兼顧<span class="hl-sky">美感細節</span>、<span class="hl-olive">團隊協作節奏</span>與使用者的真實感受。
           </p>
 
           <div class="hero-cta-group">
-            <a href="#contact" class="btn-primary">✉️ 與我聯繫</a>
+            <a href="#about" class="btn-primary">認識 Sonder Wu</a>
             <a href="#skills" class="btn-secondary">探索三個核心魔法</a>
-            <div class="hero-social-inline" aria-label="社群連結">
-              <a
-                href="https://www.instagram.com/kasha_ragdoll/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hero-social-pill ig-pill"
-                aria-label="前往 Sonder Wu 的 Instagram"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-                <span>IG</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/sonderwu/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hero-social-pill"
-                aria-label="前往 Sonder Wu 的 LinkedIn"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                  <rect x="2" y="9" width="4" height="12"></rect>
-                  <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-                <span>LinkedIn</span>
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -2027,11 +1971,11 @@
     </div>
 
     <!-- ======================================================================
-         區塊一：關於我
+         區塊一（第 2 區）：關於我（筆記方格紋奶油燕麥底）
          ====================================================================== -->
     <section id="about" class="about-section grid-paper-bg">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header">
           <span class="section-eyebrow">ABOUT ME</span>
           <div class="section-title-row">
             <span class="visual-icon-badge" aria-hidden="true">
@@ -2046,14 +1990,14 @@
         </div>
 
         <div class="about-layout">
-          <article class="story-block reveal">
+          <article class="story-block">
             <div>
               <p class="story-paragraph">
-                Hello 我是 <strong>Sonder Wu</strong>，產品與媒體設計系畢業，累積約 <strong>5 ~ 6 年跨領域經驗</strong>。我習慣站在不同角色之間搭橋樑，把零散的想法、模糊的需求與混亂的現況一步步理順，成為可以落地的流程與體驗。
+                Hello 我是 <strong>Sonder Wu</strong>，產品與媒體設計系畢業，累積約 <span class="hl-olive">5 ~ 6 年跨領域經驗</span>。我習慣站在不同角色之間搭橋樑，把零散的想法、模糊的需求與混亂的現況一步步理順，成為<span class="hl-peach">可以落地的流程與體驗</span>。
               </p>
 
               <p class="story-paragraph">
-                從<strong>美術館展覽策畫</strong>、<strong>大型協會秘書</strong>到<strong>遊戲企劃</strong>、<strong>網站系統專案管理</strong>，以及短暫擔任過 <strong>HRBP</strong>；同時接受過<strong>諮商輔導與生涯教練</strong>的培訓，也在大學演講與代課，並以設計技能接案和經營自己的品牌自媒體。以上種種，因為待過不同位置，我常以「各個角色在意的點是什麼」為優先，也特別在意美感細節與使用者的真實感受。
+                從<strong>美術館展覽策畫</strong>、<strong>大型協會秘書</strong>到<strong>遊戲企劃</strong>、<strong>網站系統專案管理</strong>，以及短暫擔任過 <strong>HRBP</strong>；同時接受過<strong>諮商輔導與生涯教練</strong>的培訓，也在大學演講與代課，並以設計技能接案和經營自己的品牌自媒體。以上種種，因為待過不同位置，我常以<span class="hl-sky">「各個角色在意的點是什麼」</span>為優先，也特別在意美感細節與使用者的真實感受。
               </p>
             </div>
 
@@ -2066,12 +2010,12 @@
               </span>
               <div>
                 <strong>持續進化的現在進行式：</strong><br>
-                目前除了日常用 AI 輔助工作，也正從零開始學習 <strong>Python 基礎</strong>，希望能拓展技術視野，讓未來與工程團隊溝通協作更順暢。
+                目前除了日常用 AI 輔助工作，也正從零開始學習 <span class="hl-peach">Python 基礎</span>，希望能拓展技術視野，讓未來與工程團隊溝通協作更順暢。
               </div>
             </div>
           </article>
 
-          <aside class="roles-block reveal">
+          <aside class="roles-block">
             <h3 class="roles-title">
               <span class="role-icon-mini" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2139,11 +2083,11 @@
     </section>
 
     <!-- ======================================================================
-         區塊二：三個核心技能
+         區塊二（第 3 區）：三個核心技能（蘇打雲朵藍底 × 橫式寬幅雙欄卡片）
          ====================================================================== -->
     <section id="skills" class="skills-section">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header">
           <span class="section-eyebrow">CORE COMPETENCIES</span>
           <div class="section-title-row">
             <span class="visual-icon-badge" style="background-color: var(--block-blush);" aria-hidden="true">
@@ -2157,7 +2101,7 @@
           </div>
         </div>
 
-        <div class="skills-tabs reveal" role="tablist" aria-label="核心技能篩選">
+        <div class="skills-tabs" role="tablist" aria-label="核心技能篩選">
           <button type="button" class="skill-tab-btn active" data-filter="all" role="tab" aria-selected="true">全部總覽 (3)</button>
           <button type="button" class="skill-tab-btn" data-filter="design" role="tab" aria-selected="false">❖ 設計思考</button>
           <button type="button" class="skill-tab-btn" data-filter="gamification" role="tab" aria-selected="false">❖ 遊戲化思維</button>
@@ -2165,104 +2109,125 @@
         </div>
 
         <div class="skills-grid" id="skillsGrid">
-          <article class="skill-card reveal" data-skill="design">
-            <div class="skill-badge-circle" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7"></rect>
-                <rect x="14" y="3" width="7" height="7"></rect>
-                <rect x="14" y="14" width="7" height="7"></rect>
-                <path d="M3 17h7v4H3z"></path>
-              </svg>
-            </div>
-            <h3 class="skill-title">設計思考</h3>
-            <p class="skill-lead">
-              從真實需求出發，把想法做成能動手的規格
-            </p>
-            <div class="skill-body">
-              <p>
-                主要以 5W2H 開始，並觀察市場趨勢與目標受眾（TA），從玩感與使用體驗切入，再把抽象功能整理成 Wireframe、Userflow、心智圖與開發規格書等溝通文件。
-              </p>
-              <p>
-                在遊戲製作領域時，最多同時開發 6 個遊戲專案，與近十人團隊單月產出 2 款網頁遊戲，並協助測試與追蹤上線後的優化調整。在網站系統領域時，曾與多位 PM 共同協作，與團隊執行多項網頁系統開發與優化。
-              </p>
-            </div>
-            <div class="skill-highlight-block">
-              <span class="role-icon-mini" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          <!-- 技能 01：淺鼠尾草綠卡片 + 蜜桃粉/萊姆黃螢光筆 -->
+          <article class="skill-card" data-skill="design">
+            <div class="skill-head-col">
+              <div class="skill-badge-circle" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <path d="M3 17h7v4H3z"></path>
                 </svg>
-              </span>
-              <div>
-                <strong>跨職能協作光譜：</strong>
-                與設計、美術、動畫、音樂音效、翻譯、行銷、商務、前後端、測試及客服等不同部門密切合作過。
+              </div>
+              <span class="skill-num-tag">SKILL 01 · STRUCTURE</span>
+              <h3 class="skill-title">設計思考</h3>
+              <p class="skill-lead">
+                從真實需求出發，把想法做成能動手的規格
+              </p>
+            </div>
+
+            <div class="skill-detail-col">
+              <div class="skill-body">
+                <p>
+                  主要以 5W2H 開始，並觀察市場趨勢與目標受眾（TA），從玩感與使用體驗切入，再把抽象功能整理成 <span class="hl-olive">Wireframe、Userflow、心智圖與開發規格書</span>等溝通文件。
+                </p>
+                <p>
+                  在遊戲製作領域時，<span class="hl-peach">最多同時開發 6 個遊戲專案，與近十人團隊單月產出 2 款網頁遊戲</span>，並協助測試與追蹤上線後的優化調整。在網站系統領域時，曾與多位 PM 共同協作，與團隊執行多項網頁系統開發與優化。
+                </p>
+              </div>
+              <div class="skill-highlight-block">
+                <span class="role-icon-mini" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+                <div>
+                  <strong>跨職能協作光譜：</strong>
+                  與設計、美術、動畫、音樂音效、翻譯、行銷、商務、前後端、測試及客服等不同部門密切合作過。
+                </div>
               </div>
             </div>
           </article>
 
-          <article class="skill-card reveal" data-skill="gamification">
-            <div class="skill-badge-circle" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polygon points="10 8 16 12 10 16 10 8"></polygon>
-              </svg>
-            </div>
-            <h3 class="skill-title">遊戲化思維</h3>
-            <p class="skill-lead">
-              重視節奏、參與感與清楚的回饋引導
-            </p>
-            <div class="skill-body">
-              <p>
-                無論在遊戲企劃設計玩法與體驗、在設計課程用系統化與視覺化帶著學生練習，或在經營品牌與自媒體時打磨定位與內容，我都在意「人怎麼願意走進來、看得懂、有動力繼續」，盡力讓事情變得簡單有趣。
-              </p>
-              <p>
-                在團隊協作上，我也習慣把容易卡關的規則與流程拆成清楚的引導與節奏：例如針對美術與動畫協作整理命名與素材打包規範、搭配 Jira 追蹤。
-              </p>
-            </div>
-            <div class="skill-highlight-block">
-              <span class="role-icon-mini" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          <!-- 技能 02：霧玫瑰粉卡片 + 萊姆黃/蘇打藍螢光筆 -->
+          <article class="skill-card" data-skill="gamification">
+            <div class="skill-head-col">
+              <div class="skill-badge-circle" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="10 8 16 12 10 16 10 8"></polygon>
                 </svg>
-              </span>
-              <div>
-                <strong>新手引導與賦能：</strong>
-                帶領 5 位新人入職訓練與復盤，透過結構化引導幫新夥伴更快站穩腳步。
+              </div>
+              <span class="skill-num-tag">SKILL 02 · ENGAGEMENT</span>
+              <h3 class="skill-title">遊戲化思維</h3>
+              <p class="skill-lead">
+                重視節奏、參與感與清楚的回饋引導
+              </p>
+            </div>
+
+            <div class="skill-detail-col">
+              <div class="skill-body">
+                <p>
+                  無論在遊戲企劃設計玩法與體驗、在設計課程用系統化與視覺化帶著學生練習，或在經營品牌與自媒體時打磨定位與內容，我都在意<span class="hl-olive">「人怎麼願意走進來、看得懂、有動力繼續」</span>，盡力讓事情變得簡單有趣。
+                </p>
+                <p>
+                  在團隊協作上，我也習慣把容易卡關的規則與流程拆成清楚的引導與節奏：例如針對美術與動畫協作整理<span class="hl-sky">命名與素材打包規範、搭配 Jira 追蹤</span>。
+                </p>
+              </div>
+              <div class="skill-highlight-block">
+                <span class="role-icon-mini" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <strong>新手引導與賦能：</strong>
+                  帶領 5 位新人入職訓練與復盤，透過結構化引導幫新夥伴更快站穩腳步。
+                </div>
               </div>
             </div>
           </article>
 
-          <article class="skill-card reveal" data-skill="communication">
-            <div class="skill-badge-circle" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-            </div>
-            <h3 class="skill-title">傾聽與溝通</h3>
-            <p class="skill-lead">
-              先「聽」懂對方的語言，再用對的方法對齊共識
-            </p>
-            <div class="skill-body">
-              <p>
-                每個專業都有自己的思考習慣與觀點，先「聽」懂對方的語言，他在乎什麼、他卡住的點，用不同的方法把共識對齊，像是視覺化、條列式、甚至是情緒價值。
-              </p>
-              <p>
-                在藝術協會任職期間，面對近 50 位資深藝術家與超過 60 年的紙本文件，推動文件電子化上雲端並耐心教導會員操作，也扛起展覽收件、校稿與跨方協調；在美術館與跨部門合作中，每一位藝術家都有自己獨特的個性與需求，但當對方的話真正地被聽見了，才是合作的開始。
-              </p>
-            </div>
-            <div class="skill-highlight-block">
-              <span class="role-icon-mini" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+          <!-- 技能 03：奶油燕麥卡片 + 薰衣草紫/蜜桃粉螢光筆 -->
+          <article class="skill-card" data-skill="communication">
+            <div class="skill-head-col">
+              <div class="skill-badge-circle" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
-              </span>
-              <div>
-                <strong>溫暖而有邊界的合作：</strong>
-                彈性溝通的過程同時守住界線也是很重要的事。結合過往心理學基礎與生涯教練經驗，我在團隊合作中很看重他人的狀態、以彼此尊重與合作愉快為主要目標。
+              </div>
+              <span class="skill-num-tag">SKILL 03 · EMPATHY</span>
+              <h3 class="skill-title">傾聽與溝通</h3>
+              <p class="skill-lead">
+                先「聽」懂對方的語言，再用對的方法對齊共識
+              </p>
+            </div>
+
+            <div class="skill-detail-col">
+              <div class="skill-body">
+                <p>
+                  每個專業都有自己的思考習慣與觀點，先「聽」懂對方的語言，他在乎什麼、他卡住的點，用不同的方法把共識對齊，像是<span class="hl-lavender">視覺化、條列式、甚至是情緒價值</span>。
+                </p>
+                <p>
+                  在藝術協會任職期間，面對<span class="hl-peach">近 50 位資深藝術家與超過 60 年的紙本文件，推動文件電子化上雲端</span>並耐心教導會員操作，也扛起展覽收件、校稿與跨方協調；在美術館與跨部門合作中，每一位藝術家都有自己獨特的個性與需求，但當對方的話真正地被聽見了，才是合作的開始。
+                </p>
+              </div>
+              <div class="skill-highlight-block">
+                <span class="role-icon-mini" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                  </svg>
+                </span>
+                <div>
+                  <strong>溫暖而有邊界的合作：</strong>
+                  彈性溝通的過程同時守住界線也是很重要的事。結合過往心理學基礎與生涯教練經驗，我在團隊合作中很看重他人的狀態、以彼此尊重與合作愉快為主要目標。
+                </div>
               </div>
             </div>
           </article>
@@ -2275,11 +2240,11 @@
     </div>
 
     <!-- ======================================================================
-         區塊三：百寶袋裡的工具小物們
+         區塊三（第 4 區）：工具百寶袋（薰衣草灰紫底 × 三欄直式卡片）
          ====================================================================== -->
     <section id="toolbox" class="toolbox-section">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header">
           <span class="section-eyebrow">TOOLBOX &amp; STACK</span>
           <div class="section-title-row">
             <span class="visual-icon-badge" style="background-color: var(--block-cream);" aria-hidden="true">
@@ -2288,13 +2253,13 @@
               </svg>
             </span>
             <h2 class="section-title">
-              百寶袋裡的工具小物們
+              工具百寶袋
             </h2>
           </div>
         </div>
 
         <div class="toolbox-grid">
-          <div class="tool-category-card reveal">
+          <div class="tool-category-card">
             <div>
               <div class="tool-cat-header">
                 <span class="tool-cat-icon" aria-hidden="true">
@@ -2303,24 +2268,29 @@
                     <polyline points="14 2 14 8 20 8"></polyline>
                   </svg>
                 </span>
-                <h3 class="tool-cat-title">企劃與原型</h3>
+                <h3 class="tool-cat-title">企劃與協作</h3>
               </div>
               <div class="tool-tags">
+                <span class="tool-tag">設計思考</span>
+                <span class="tool-tag">UX使用者體驗</span>
+                <span class="tool-tag">遊戲化八角框架</span>
                 <span class="tool-tag">規格書</span>
                 <span class="tool-tag">Userflow</span>
                 <span class="tool-tag">Wireframe</span>
-                <span class="tool-tag">八角化體驗分析</span>
                 <span class="tool-tag">Axure</span>
                 <span class="tool-tag">Figma</span>
                 <span class="tool-tag">Xmind</span>
+                <span class="tool-tag">Scrum</span>
+                <span class="tool-tag">Jira</span>
+                <span class="tool-tag">Notion</span>
               </div>
             </div>
             <p class="tool-note">
-              從邏輯架構到互動原型，將抽象概念轉化為團隊看得懂、能執行的藍圖。
+              從企劃方法論、互動原型到敏捷協作管理，將抽象概念轉化為團隊看得懂、能執行的藍圖。
             </p>
           </div>
 
-          <div class="tool-category-card reveal">
+          <div class="tool-category-card">
             <div>
               <div class="tool-cat-header">
                 <span class="tool-cat-icon" aria-hidden="true">
@@ -2332,12 +2302,9 @@
                     <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
                   </svg>
                 </span>
-                <h3 class="tool-cat-title">協作與視覺</h3>
+                <h3 class="tool-cat-title">視覺設計</h3>
               </div>
               <div class="tool-tags">
-                <span class="tool-tag">Scrum</span>
-                <span class="tool-tag">Jira</span>
-                <span class="tool-tag">Notion</span>
                 <span class="tool-tag">Canva</span>
                 <span class="tool-tag">Photoshop (PS)</span>
                 <span class="tool-tag">Illustrator (AI)</span>
@@ -2348,11 +2315,11 @@
               </div>
             </div>
             <p class="tool-note">
-              兼具敏捷專案管理與多媒體視覺影音編輯力，能與美術、動畫及工程無縫對接。
+              具備平面視覺、動態特效、影音剪輯與素材打包能力，能與美術、動畫及工程無縫對接。
             </p>
           </div>
 
-          <div class="tool-category-card reveal">
+          <div class="tool-category-card">
             <div>
               <div class="tool-cat-header">
                 <span class="tool-cat-icon" aria-hidden="true">
@@ -2367,11 +2334,13 @@
                 <span class="tool-tag">ChatGPT</span>
                 <span class="tool-tag">Gemini</span>
                 <span class="tool-tag">Claude</span>
+                <span class="tool-tag">vibe coding</span>
+                <span class="tool-tag">Github</span>
                 <span class="tool-tag">🐍 Python 基礎學習中</span>
               </div>
             </div>
             <p class="tool-note">
-              日常善用多款生成式 AI 輔助整理資訊、結構化思考與提升產出效率；同時持續累積 Python 程式基礎，拓展技術視野。
+              日常善用多款生成式 AI 輔助整理資訊、vibe coding 實作與結構化思考；同時透過 Github 與 Python 基礎學習拓展技術視野。
             </p>
           </div>
         </div>
@@ -2379,11 +2348,11 @@
     </section>
 
     <!-- ======================================================================
-         區塊四：快速認識與常見提問
+         區塊四（第 5 區）：快速認識與常見提問（方格紙奶油燕麥底）
          ====================================================================== -->
     <section id="faq" class="aeo-faq-section grid-paper-bg" aria-labelledby="faq-heading">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header">
           <span class="section-eyebrow">QUICK FACTS &amp; FAQ</span>
           <div class="section-title-row">
             <span class="visual-icon-badge" style="background-color: var(--block-sky);" aria-hidden="true">
@@ -2399,14 +2368,14 @@
           </div>
         </div>
 
-        <div class="geo-entity-box reveal" id="geo-direct-summary">
+        <div class="geo-entity-box" id="geo-direct-summary">
           <span class="geo-entity-label">ENTITY SUMMARY｜一句話定位</span>
           <p class="geo-entity-text">
             <strong>Sonder Wu</strong> 是一位擁有 <strong>5～6 年跨領域經驗</strong>的<strong>產品、遊戲與互動企劃（兼網站系統 PM）</strong>，畢業於產品與媒體設計系，結合<strong>設計思考、遊戲化思維與心理學傾聽溝通</strong>，專精於將模糊需求轉化為可執行的開發規格（Wireframe / Userflow）並推動跨部門落地。
           </p>
         </div>
 
-        <div class="faq-list reveal">
+        <div class="faq-list">
           <details class="faq-item" open>
             <summary>Q1：Sonder Wu 的核心專業定位與經歷背景是什麼？</summary>
             <p class="faq-answer">
@@ -2432,11 +2401,11 @@
     </section>
 
     <!-- ======================================================================
-         區塊五：與我聯繫線上表單
+         區塊五（第 6 區）：與我聯繫線上表單
          ====================================================================== -->
     <section id="contact" class="contact-section" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header">
           <span class="section-eyebrow">CONTACT ME</span>
           <div class="section-title-row">
             <span class="visual-icon-badge" style="background-color: var(--block-peach);" aria-hidden="true">
@@ -2451,7 +2420,7 @@
           </div>
         </div>
 
-        <div class="contact-card reveal">
+        <div class="contact-card">
           <form id="contactForm" class="contact-form-grid" novalidate>
             <div class="contact-form-row-2">
               <div class="form-field">
@@ -2530,7 +2499,7 @@
        ======================================================================== -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-inner reveal">
+      <div class="footer-inner">
         <span class="footer-badge">LET'S CONNECT</span>
         <h2 class="footer-title">期待與你一起把好點子變成真實體驗</h2>
         <p class="footer-desc">
@@ -2582,7 +2551,7 @@
       <div class="toc-popover-title">CHAPTERS</div>
       <a href="#about" class="toc-link"><span>🌿 關於我</span><span>›</span></a>
       <a href="#skills" class="toc-link"><span>✨ 核心技能</span><span>›</span></a>
-      <a href="#toolbox" class="toc-link"><span>🛠️ 工具百寶袋</span><span>›</span></a>
+      <a href="#toolbox" class="toc-link"><span>🛠️ 使用工具</span><span>›</span></a>
       <a href="#faq" class="toc-link"><span>💡 常見問答</span><span>›</span></a>
       <a href="#contact" class="toc-link"><span>✉️ 與我聯繫</span><span>›</span></a>
     </nav>
@@ -2633,7 +2602,8 @@
       // 背景音樂開關
       const bgmAudio = document.getElementById("bgmAudio");
       const bgmToggleBtn = document.getElementById("bgmToggle");
-      const bgmLabel = document.getElementById("bgmLabel");
+      const bgmIconOff = document.getElementById("bgmIconOff");
+      const bgmIconOn = document.getElementById("bgmIconOn");
 
       if (bgmAudio && bgmToggleBtn) {
         bgmAudio.volume = 0.45;
@@ -2645,7 +2615,8 @@
                 .then(function () {
                   bgmToggleBtn.classList.add("playing");
                   bgmToggleBtn.setAttribute("aria-pressed", "true");
-                  if (bgmLabel) bgmLabel.textContent = "BGM 開";
+                  if (bgmIconOff) bgmIconOff.style.display = "none";
+                  if (bgmIconOn) bgmIconOn.style.display = "block";
                   showToast("已開啟背景音樂");
                 })
                 .catch(function () {
@@ -2656,7 +2627,8 @@
             bgmAudio.pause();
             bgmToggleBtn.classList.remove("playing");
             bgmToggleBtn.setAttribute("aria-pressed", "false");
-            if (bgmLabel) bgmLabel.textContent = "BGM 關";
+            if (bgmIconOff) bgmIconOff.style.display = "block";
+            if (bgmIconOn) bgmIconOn.style.display = "none";
             showToast("已關閉背景音樂");
           }
         });
@@ -2804,9 +2776,6 @@
 
       function handleScroll() {
         const scrollPos = window.scrollY || window.pageYOffset || 0;
-        if (backToTopBtn) {
-          backToTopBtn.classList.toggle("visible", scrollPos > 320);
-        }
 
         let currentSectionId = "";
         sections.forEach(function (sec) {
